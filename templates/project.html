@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ project.title }} — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inconsolata:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">cdzah.dev</a>
+  <div class="nav-links">
+    <a href="/#projects">Projects</a>
+    <a href="/#skills">Skills</a>
+    <a href="/#contact">Contact</a>
+  </div>
+</nav>
+
+<a href="/" class="back-link">← Back to all projects</a>
+
+<div class="project-detail">
+  <div class="detail-year">{{ project.year }}</div>
+  <h1 class="detail-title">{{ project.title }}</h1>
+  <div class="tags detail-tags">
+    {% for t in project.tech %}<span class="tag">{{ t }}</span>{% endfor %}
+  </div>
+  <div class="detail-body">
+    {% for para in project.details %}
+    <p>{{ para }}</p>
+    {% endfor %}
+  </div>
+  <div class="detail-actions">
+    <a href="{{ project.github }}" class="btn">GitHub →</a>
+    <a href="/" class="btn btn-ghost">← All Projects</a>
+  </div>
+</div>
+
+<div class="more-projects">
+  <div class="more-label">// More Projects</div>
+  <div class="more-grid">
+    {% for p in all_projects %}
+    {% if p.id != project.id %}
+    <a href="/project/{{ p.id }}" class="more-card">{{ p.title }} →</a>
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<footer>
+  <p>Designed &amp; built with Python / Flask &mdash; 2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inconsolata:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">cdzah.dev</a>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-label">Software Developer</div>
+  <h1>Building things<br><em>that matter.</em></h1>
+  <p class="hero-sub">Hi, I'm Charles Dzah — a full-stack developer focused on Python, Java, and data-driven tooling.</p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn">View Projects →</a>
+    <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+  </div>
+</section>
+
+<div style="border-top:1px solid #2a2a2a;">
+  <div class="section" id="projects">
+    <div class="section-label">// Selected Projects</div>
+    <div class="projects-grid">
+      {% for p in projects %}
+      <a href="/project/{{ p.id }}" class="project-card">
+        <div class="project-year">{{ p.year }}</div>
+        <h3 class="project-title">{{ p.title }}</h3>
+        <p class="project-short">{{ p.short }}</p>
+        <div class="tags">
+          {% for t in p.tech %}<span class="tag">{{ t }}</span>{% endfor %}
+        </div>
+        <span class="card-cta">View Project →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="section" id="skills">
+    <div class="section-label">// Technical Skills</div>
+    <div class="skills-grid">
+      {% for cat, items in skills.items() %}
+      <div class="skill-group">
+        <h4>{{ cat }}</h4>
+        <ul>{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="section" id="contact">
+    <div class="section-label">// Contact</div>
+    <div class="contact-block">
+      <p>Available for internships, co-ops, and new opportunities. Let's build something.</p>
+      <a href="mailto:cdzah@uw.edu" class="btn">cdzah@uw.edu →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Designed &amp; built with Python / Flask &mdash; 2026</p>
+</footer>
+
+</body>
+</html>
